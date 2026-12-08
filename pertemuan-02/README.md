@@ -18,6 +18,7 @@
 2. Pelajari chapter 6 & 6 buku Auditing and Assurance Services 17th Edition, Arens (2017)
 3. Bagian II.d SE-15/PJ/2018 tentang Kebijakan Pemeriksaan (https://datacenter.ortax.org/ortax/aturan/show/16531)
 4. SE-65/PJ/2013 tentang Pedoman Penggunaan Metode dan Teknik Pemeriksaan (https://datacenter.ortax.org/ortax/aturan/show/15598)
-5. Paket soal dalam Ms. Excel sesuai pembagian kelompok
+5. PMK-15/2018 tentang Cara Lain untuk Menghitung Peredaran Bruto (https://datacenter.ortax.org/ortax/aturan/show/16443)
+6. Paket soal dalam Ms. Excel sesuai pembagian kelompok
 7. KKP WP Badan
    
