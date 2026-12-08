@@ -1,0 +1,11 @@
+# Pertemuan 3 — Tahap Persiapan Pemeriksaan
+
+[← Daftar pertemuan](../README.md)
+
+## Yang perlu dikerjakan
+
+Instruksi untuk pertemuan ini akan ditambahkan di sini.
+
+## Materi
+
+Jika materi sudah diunggah, buka nama berkas pada daftar di atas, lalu klik ikon unduh (**Download raw file**).
