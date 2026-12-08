@@ -4,8 +4,20 @@
 
 ## Yang perlu dikerjakan
 
-Instruksi untuk pertemuan ini akan ditambahkan di sini.
+1. Ingat PR pertemuan pertama
+2. Persiapkan kuis mengenai materi pertemuan pertama
+3. Pelajari Materi di bawah
+4. Pelajari latihan soal sesuai kelompok yang sudah dibuat.
+5. Tentukan potensi risiko dari tiap kasus
+6. Tentukan metode dan teknik pemeriksaan yang harus dilakukan
+6. Tuangkan dalam KKP
 
 ## Materi
 
-Jika materi sudah diunggah, buka nama berkas pada daftar di atas, lalu klik ikon unduh (**Download raw file**).
+1. Slide Presentasi
+2. Pelajari chapter 6 & 6 buku Auditing and Assurance Services 17th Edition, Arens (2017)
+3. Bagian II.d SE-15/PJ/2018 tentang Kebijakan Pemeriksaan (https://datacenter.ortax.org/ortax/aturan/show/16531)
+4. SE-65/PJ/2013 tentang Pedoman Penggunaan Metode dan Teknik Pemeriksaan (https://datacenter.ortax.org/ortax/aturan/show/15598)
+5. Paket soal dalam Ms. Excel sesuai pembagian kelompok
+7. KKP WP Badan
+   
