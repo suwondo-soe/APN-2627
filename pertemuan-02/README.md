@@ -19,6 +19,6 @@
 3. Bagian II.d SE-15/PJ/2018 tentang Kebijakan Pemeriksaan (https://datacenter.ortax.org/ortax/aturan/show/16531)
 4. SE-65/PJ/2013 tentang Pedoman Penggunaan Metode dan Teknik Pemeriksaan (https://datacenter.ortax.org/ortax/aturan/show/15598)
 5. PMK-15/2018 tentang Cara Lain untuk Menghitung Peredaran Bruto (https://datacenter.ortax.org/ortax/aturan/show/16443)
-6. Paket soal dalam Ms. Excel sesuai pembagian kelompok
+6. Paket soal dalam Ms. Excel sesuai pembagian kelompok. [Unduh Excel versi mahasiswa](https://github.com/suwondo-soe/APN-2627/raw/refs/heads/main/pertemuan-02/Latihan-APN-2024-Versi-Mahasiswa.xlsx)
 7. KKP WP Badan
    
