@@ -35,15 +35,24 @@ main>.major-title:first-child{margin-top:0}
 .worksheet li span{color:#354745}
 .site-footer{background:var(--deep);color:#fff;border-top:4px solid var(--gold);padding:1.2rem 0}
 .site-footer small{font-size:.93rem}
-.feedback{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:4;padding:.35rem;background:#102e32;border-radius:.7rem;box-shadow:0 4px 18px #102e3240;text-align:center}
-.feedback-link{display:block;padding:.65rem .8rem;border-radius:.42rem;background:#ffdf68;color:#12272a;font-weight:800;text-decoration:none}
-.feedback-link:hover{background:#fff2a7;text-decoration:underline}
-.feedback-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.feedback-help{display:block;color:#fff;font-size:.75rem;line-height:1.2;padding:.3rem .4rem .15rem}
-body{padding-bottom:5rem;background:linear-gradient(var(--paper),var(--paper))}
-@media(min-width:1000px){.site-footer{padding-bottom:4.3rem}}
-@media(max-width:480px){.feedback-link{padding:.58rem .72rem;font-size:.9rem}.feedback-help{font-size:.7rem}}
-@media print{body{padding-bottom:0;background:white}.feedback{display:none}.site-footer{background:white;color:#000;border-top:1px solid #000;padding:.65rem 0}}
+.feedback{margin-top:.85rem}
+.feedback [hidden]{display:none}
+.feedback-link,.feedback-submit{display:inline-block;border:1px solid #7a570d;border-radius:.42rem;background:#ffdf68;color:#12272a;padding:.62rem .75rem;font-weight:800;text-align:left}
+.feedback-link:hover,.feedback-submit:hover{background:#fff2a7}
+.feedback-signature{margin-top:.42rem;color:var(--muted);font-size:.9rem;font-weight:650}
+#feedback-form{margin-top:.7rem;padding:.75rem;background:white;border:1px solid var(--line);border-radius:.45rem}
+#feedback-form label{display:block;font-size:.88rem;font-weight:700;margin-bottom:.3rem}
+#feedback-form label span,.feedback-privacy{font-weight:400;color:var(--muted);font-size:.8rem}
+#feedback-form input,#feedback-form textarea{display:block;width:100%;margin-bottom:.62rem;border:1px solid #74817e;padding:.42rem .46rem;border-radius:.25rem;color:var(--ink);font:inherit}
+#feedback-form textarea{resize:vertical;min-height:5rem}
+.feedback-privacy{margin:0 0 .55rem}
+.feedback-submit{padding:.35rem .6rem}
+.feedback-submit:disabled{cursor:wait;opacity:.65}
+#feedback-status{margin-top:.45rem;font-size:.87rem;font-weight:650}
+#feedback-status:empty{display:none}
+#feedback-status[data-error]{color:#912b1e}
+.sidebar:has(#feedback-open[aria-expanded="true"]){position:static}
+@media print{.feedback{display:none}.site-footer{background:white;color:#000;border-top:1px solid #000;padding:.65rem 0}}
 </style></head>
 <body>
 <a class="skip" href="#dasar">Langsung ke panduan</a>
@@ -56,6 +65,19 @@ body{padding-bottom:5rem;background:linear-gradient(var(--paper),var(--paper))}
 <div class="width layout">
 <aside class="sidebar"><h2>Navigasi</h2><nav aria-label="Bagian panduan"><a href="#dasar">Dasar Pemeriksaan</a><a href="#standar">Standar Pemeriksaan</a><a href="#hak-kewajiban">Hak dan Kewajiban</a><a href="#alur">Pelaksanaan Pemeriksaan</a><div class="nav-sub"><a href="#persiapan">Persiapan</a><a href="#pelaksanaan">Pelaksanaan</a><a href="#pembahasan">Pembahasan</a></div><a href="#pelaporan">Pelaporan Pemeriksaan</a><a href="#rujukan">Daftar rujukan</a></nav>
 <p class="aside-note">Gunakan alur di web untuk melihat urutan pekerjaan. Di Excel, mulai dari tab Indeks KKP untuk menelusuri lembar pendukung sampai LHP.</p>
+<div class="feedback">
+  <button class="feedback-link" id="feedback-open" type="button" aria-controls="feedback-form" aria-expanded="false" hidden>Beri masukan perbaikan</button>
+  <p class="feedback-signature">suwondo.soe</p>
+  <form id="feedback-form" method="post" hidden>
+    <label for="feedback-section">Tahap atau bagian <span>(opsional)</span></label>
+    <input id="feedback-section" name="section" type="text" maxlength="120">
+    <label for="feedback-message">Masukan perbaikan</label>
+    <textarea id="feedback-message" name="feedback" rows="4" minlength="10" maxlength="3000" required></textarea>
+    <p class="feedback-privacy">Masukan hanya dapat dibaca oleh pengelola panduan.</p>
+    <button class="feedback-submit" type="submit">Kirim masukan</button>
+    <p id="feedback-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
 </aside>
 <main>
 <h2 class="major-title" id="dasar">Dasar Pemeriksaan</h2><div class="timeline"><details class="stage" id="pengertian" open><summary><strong>Apa itu pemeriksaan pajak?</strong><span class="summary-text">Kenali tujuan, ruang lingkup, kriteria, tipe, dan jangka waktu pemeriksaan.</span></summary><div class="inside"><p>Pemeriksaan adalah kegiatan menghimpun dan mengolah data, keterangan, dan/atau bukti secara objektif dan profesional untuk menguji kepatuhan pemenuhan kewajiban perpajakan dan/atau untuk tujuan lain.</p><p>Alur praktik di bawah mengikuti pemeriksaan Wajib Pajak badan untuk menguji kepatuhan. Pemeriksaan untuk tujuan lain juga dijelaskan pada bagian ini.</p><section class="topic" aria-labelledby="tujuan-ruang-lingkup">
@@ -179,10 +201,7 @@ body{padding-bottom:5rem;background:linear-gradient(var(--paper),var(--paper))}
 <ul><li id="ref-PMK"><a href="https://jdih.kemenkeu.go.id/dok/pmk-15-tahun-2025">PMK 15 Tahun 2025</a>. Aturan utama mengenai pemeriksaan pajak, beserta format dokumen pada Lampiran.</li><li id="ref-PER23"><a href="https://datacenter.ortax.org/ortax/aturan/show/15309">PER-23/PJ/2013</a>. Standar umum, pelaksanaan, dan pelaporan pemeriksaan.</li><li id="ref-PER07"><a href="https://datacenter.ortax.org/ortax/aturan/show/16270">PER-07/PJ/2017</a>. Pedoman pemeriksaan lapangan untuk pengujian kepatuhan.</li><li id="ref-SE126"><a href="https://datacenter.ortax.org/ortax/aturan/show/14578">SE-126/PJ/2010</a>. Penyusunan dan pengendalian Rencana Pemeriksaan.</li><li id="ref-SE04"><a href="https://datacenter.ortax.org/ortax/aturan/show/14948">SE-04/PJ/2012</a>. Penerjemahan rencana menjadi prosedur dalam Program Pemeriksaan.</li><li id="ref-SE65"><a href="https://datacenter.ortax.org/ortax/aturan/show/15598">SE-65/PJ/2013</a>. Pemilihan metode dan teknik pengujian sesuai bukti yang tersedia.</li><li id="ref-SE08"><a href="https://datacenter.ortax.org/ortax/aturan/show/14979">SE-08/PJ/2012</a>. Penyusunan, pengindeksan, dan penelaahan Kertas Kerja Pemeriksaan.</li><li id="ref-SE28"><a href="https://datacenter.ortax.org/ortax/aturan/show/17085">SE-28/PJ/2017</a>. Penyusunan LHP dan LHP Sumir.</li><li id="ref-SE10"><a href="https://datacenter.ortax.org/ortax/aturan/show/16271">SE-10/PJ/2017</a>. Petunjuk teknis kerja lapangan, termasuk perolehan bukti dan data elektronik.</li><li id="ref-SE15"><a href="https://datacenter.ortax.org/ortax/aturan/show/16531">SE-15/PJ/2018</a>. Kebijakan pemeriksaan, termasuk kriteria penugasan dan pengelompokan jenis Lapangan dan Kantor.</li></ul><p class="final-note">Tautan lampiran membuka format dan contoh resmi. Rujukan di setiap tahap menunjuk ke tab dan bagian pada Excel latihan dan kunci sampai LHP.</p></section>
 </main></div>
 <footer class="site-footer"><div class="width"><small>© suwondo.soe</small></div></footer>
-<aside class="feedback" aria-label="Masukan untuk pengajar">
-  <a class="feedback-link" aria-describedby="feedback-help" href="mailto:suwondo.soe@kemenkeu.go.id?subject=Masukan%20Panduan%20Pemeriksaan%20Pajak&amp;body=Tahap%20atau%20bagian%3A%0D%0ASaran%20perbaikan%3A%0D%0A">Beri masukan perbaikan <span aria-hidden="true">↗</span></a>
-  <span class="feedback-help" id="feedback-help">Buka aplikasi email</span>
-</aside>
+
 <script>
 const stages = Array.from(document.querySelectorAll('details'));
 const toggle = document.getElementById('expand');
@@ -216,5 +235,60 @@ window.addEventListener('afterprint', () => {
 });
 openLinkedStage();
 updateToggle();
+
+const feedbackOpen = document.getElementById('feedback-open');
+const feedbackForm = document.getElementById('feedback-form');
+const feedbackStatus = document.getElementById('feedback-status');
+const feedbackSubmit = feedbackForm.querySelector('[type="submit"]');
+const feedbackEndpoint = 'https://khuaauqsugqvzngrebdw.supabase.co/rest/v1/apn_feedback_queue';
+const feedbackPublishableKey = "sb_publishable_MhSPYTvFSIg1KUfEm9imQg_dzeD-17U";
+feedbackOpen.hidden = false;
+feedbackOpen.addEventListener('click', () => {
+  feedbackForm.hidden = !feedbackForm.hidden;
+  feedbackOpen.setAttribute('aria-expanded', String(!feedbackForm.hidden));
+  if (!feedbackForm.hidden) document.getElementById('feedback-section').focus();
+});
+feedbackForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (feedbackSubmit.disabled) return;
+  const fields = new FormData(feedbackForm);
+  const feedback = fields.get('feedback').trim();
+  feedbackStatus.removeAttribute('data-error');
+  if (feedback.length < 10) {
+    feedbackStatus.setAttribute('data-error', '');
+    feedbackStatus.textContent = 'Tulis sedikitnya 10 karakter.';
+    return;
+  }
+  feedbackSubmit.disabled = true;
+  feedbackStatus.textContent = 'Mengirim masukan…';
+  try {
+    const response = await fetch(feedbackEndpoint, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: {
+        apikey: feedbackPublishableKey,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ section: fields.get('section').trim(), feedback }),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) {
+      if (response.status === 429) {
+        feedbackStatus.setAttribute('data-error', '');
+        feedbackStatus.textContent = 'Antrean sedang penuh. Coba lagi beberapa saat.';
+        return;
+      }
+      throw new Error('Feedback request failed');
+    }
+    feedbackForm.reset();
+    feedbackStatus.textContent = 'Masukan diterima. Terima kasih.';
+  } catch {
+    feedbackStatus.setAttribute('data-error', '');
+    feedbackStatus.textContent = 'Masukan belum terkirim. Coba lagi.';
+  } finally {
+    feedbackSubmit.disabled = false;
+  }
+});
 </script>
 </body></html>
